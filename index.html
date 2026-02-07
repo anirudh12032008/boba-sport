@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+
+background-image: url(https://img.freepik.com/premium-photo/photo-cricket-stadium-night-with-sport-light-background_1053211-1709.jpg?semt=ais_user_personalization&w=740&q=80);
+     /*this works everywhere but idk why its making it worse here  */
+/* background-position: center; */
+      /* background-repeat: no-repeat; */
+      background-size: cover;
+    }
+    
+    .main {
+      text-align: center;
+      display: flex;
+      align-items: center;
+      
+      justify-content: center;
+      flex-direction: column;
+      background-color: rgba(255, 255, 255, 0.3);
+        padding: 20px;
+      border-radius: 10px;
+      width: 20vw;
+      height: 70vh;
+    }
+    h1{
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: #ff9933;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      font-weight: bold;
+    }
+    h2 {
+      color: #333;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="main">
+      <h1>INDIA</h1>
+      <h2 id="score">Score: 0</h2>
+      <h2 id="over">Over: 0</h2>
+      <button onclick="hit()">HIT</button>
+    </div>
+  </div>
+  <script>
+    let s = 0;
+    let p = 0;
+
+    function hit() {
+      s += Math.floor(Math.random() * 7); 
+      p += 0.1;
+      // bruh! wtf is this?? why is it not working?? why is it showing 0.30000000000000004 instead of 0.3??
+      p = Math.round(p * 10) / 10;
+      document.getElementById('score').innerText = 'Score: ' + s;
+      document.getElementById('over').innerText = 'Over: ' + p;
+    }
+  </script>
+</body>
+</html>
